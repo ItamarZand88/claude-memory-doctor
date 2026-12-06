@@ -835,18 +835,18 @@ function tick() {
     for (let j = i + 1; j < ns.length; j++) {
       const q = ns[j];
       let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
-      if (d2 > 360000) continue;
+      if (d2 > 640000) continue;
       if (d2 < 0.01) { const t = Math.random() * 6.2832; dx = Math.cos(t); dy = Math.sin(t); d2 = 1; }
       // floor the distance: two nodes on the same spot must nudge apart, not launch each other off the sheet
-      const d = Math.sqrt(d2), f = 2600 / Math.max(d2, 144) * a;
+      const d = Math.sqrt(d2), f = 5200 / Math.max(d2, 144) * a;
       dx = dx / d * f; dy = dy / d * f;
       p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy;
     }
-    p.vx -= p.x * 0.02 * a; p.vy -= p.y * 0.02 * a;
+    p.vx -= p.x * 0.014 * a; p.vy -= p.y * 0.014 * a;
   }
   for (const e of s.edges) {
     const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-    const want = e.kind === 'dup' ? 60 : e.kind === 'ticket' ? 110 : 95;
+    const want = e.kind === 'dup' ? 80 : e.kind === 'ticket' ? 150 : 135;
     const f = (d - want) / d * 0.06 * a;
     e.a.vx += dx * f; e.a.vy += dy * f; e.b.vx -= dx * f; e.b.vy -= dy * f;
   }
@@ -938,7 +938,11 @@ function loopGraph() {
   const step = () => {
     if (route !== 'graph' || !G.sim) return;
     if (G.sim.alpha > 0.01) { tick(); if (G.sim.alpha > .5) { tick(); tick(); } if (G.sim.fit) fitGraph(); G.dirty = true; }
-    else G.sim.fit = false;
+    else if (G.sim.fit) { // the layout has settled; finish easing the view onto it, then stop
+      const k = G.view.k, x = G.view.x, y = G.view.y;
+      fitGraph(); G.dirty = true;
+      if (Math.abs(G.view.k - k) < 0.002 && Math.abs(G.view.x - x) < 0.5 && Math.abs(G.view.y - y) < 0.5) G.sim.fit = false;
+    }
     if (G.dirty) { drawGraph(); G.dirty = false; }
     G.raf = requestAnimationFrame(step);
   };
@@ -950,7 +954,7 @@ function fitGraph() {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (const n of ns) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
   const left = narrow() ? 0 : 276, w = cv.clientWidth - left - 60, h = cv.clientHeight - 110;
-  const k = Math.max(.3, Math.min(1.6, w / (x1 - x0 + 80), h / (y1 - y0 + 80)));
+  const k = Math.max(.3, Math.min(1.6, w / (x1 - x0 + 260), h / (y1 - y0 + 120)));
   if (!isFinite(k) || w <= 0 || h <= 0) return;
   G.view.k += (k - G.view.k) * .2;
   G.view.x += (left / 2 - (x0 + x1) / 2 * G.view.k - G.view.x) * .2;

@@ -33,12 +33,31 @@ Claude Code writes itself notes as it works: one small file per fact, in a memor
 
 ## What you get
 
-| | |
-|---|---|
-| **Memory Health.** One number from 0 to 100, with the four things it is made of. | **Triage.** A quick pass over the memories that need a decision: keep, trash or move, with the arrow keys. |
-| <img src="docs/img/optimize.png" alt="The Optimize memory dialog with focus options" width="400"> | <img src="docs/img/triage.png" alt="A triage card showing one stranded memory with Trash, Skip, Move and Keep" width="400"> |
-| **Projects.** One card per project with its own score, what needs a look, and its `CLAUDE.md`. | **Also:** full-text Browse, a graph of the `[[links]]` between memories, and an Optimize button that builds a focused request for Claude. |
-| <img src="docs/img/projects.png" alt="Project cards, each with a score and issue tags" width="400"> | |
+### Triage
+
+A quick pass over the memories that need a decision: keep, trash or move, with the arrow keys.
+
+<img src="docs/img/triage.png" alt="A triage card showing one stranded memory, with Trash, Skip, Move to project and Keep" width="720">
+
+### Projects
+
+One card per project, with its own score, what needs a look, and its `CLAUDE.md`.
+
+<img src="docs/img/projects.png" alt="Project cards, each with a score and tags for what needs a look" width="720">
+
+### Optimize memory
+
+Pick what to focus on, and copy a ready request for Claude Code with the rules and the exact files.
+
+<img src="docs/img/optimize.png" alt="The Optimize memory dialog with focus options and a Copy prompt button" width="720">
+
+### Graph
+
+The `[[links]]` between memories, the copies, and the names that are linked to but not written yet. Exports to JSON, Graphviz DOT and Mermaid.
+
+<img src="docs/img/graph.png" alt="A graph of linked memories, shaped by type, with stranded ones in red" width="720">
+
+Plus full-text Browse across every project, with your global `CLAUDE.md` beside it.
 
 | Command | What it does |
 |---|---|

@@ -40,6 +40,7 @@ SHOTS = [
     ("projects", "projects", "light", 1360, 850,
      "const c=document.querySelectorAll('.pcard')[1]; if(c){c.classList.add('show');}"),
     ("triage", "triage", "light", 1360, 850, ""),
+    ("graph", "graph", "light", 1240, 760, ""),
     ("optimize", "home", "light", 1360, 850, "document.querySelector('[data-act=\"open-fix\"]').click();"),
 ]
 
@@ -213,10 +214,10 @@ h1 svg{width:44px;height:44px;vertical-align:-6px;margin:0 4px;fill:none;stroke:
             '</body></html>') % (css, art, logo, dial(94, 130, 2).replace('currentColor', '#fbfbfe'), note, gauge, tidy, mess, neat, graph)
 
 
-def shoot(chrome, html_path, png, width, height, scale=2):
+def shoot(chrome, html_path, png, width, height, scale=2, budget=9000):
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                     "--force-device-scale-factor=%s" % scale, "--window-size=%d,%d" % (width, height),
-                    "--virtual-time-budget=9000", "--screenshot=%s" % png, html_path.as_uri()],
+                    *(["--timeout=%d" % budget] if budget > 9000 else ["--virtual-time-budget=%d" % budget]), "--screenshot=%s" % png, html_path.as_uri()],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print("  %s  %d KB" % (png.relative_to(REPO), png.stat().st_size // 1024))
 
@@ -238,7 +239,8 @@ def main():
             html = html.replace('<html lang="en">', '<html lang="en" data-theme="%s">' % theme, 1)
             f = Path(tmp) / (name + ".html")
             f.write_text(html)
-            shoot(chrome, f, OUT / (name + ".png"), w, h)
+            # the graph lays itself out over a few seconds, so give it time to settle
+            shoot(chrome, f, OUT / (name + ".png"), w, h, budget=12000 if route == "graph" else 9000)
         f = Path(tmp) / "banner.html"
         f.write_text(banner())
         shoot(chrome, f, OUT / "banner.png", 1280, 640, scale=2)
