@@ -1,5 +1,7 @@
 # Memory Doctor
 
+[![tests](https://github.com/ItamarZand88/claude-memory-doctor/actions/workflows/test.yml/badge.svg)](https://github.com/ItamarZand88/claude-memory-doctor/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-1f2fb0)](LICENSE) ![python 3.9+](https://img.shields.io/badge/python-3.9%2B-1f2fb0) ![dependencies: none](https://img.shields.io/badge/dependencies-none-1f2fb0)
+
 **See, score and tidy everything Claude Code remembers about you.** A Claude Code plugin that opens one local HTML page. Nothing to install, nothing leaves your machine.
 
 <img src="docs/img/banner.png" alt="Memory Doctor: see what Claude Code remembers about you, score it and tidy it in minutes" width="100%">
