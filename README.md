@@ -6,10 +6,9 @@
 
 <img src="docs/img/banner.png" alt="Memory Doctor: see what Claude Code remembers about you, score it and tidy it in minutes" width="100%">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/home-dark.png">
-  <img src="docs/img/home-light.png" alt="The Memory Doctor home page: a Memory Health score of 78 with its four parts, and a list of what needs attention" width="720">
-</picture>
+<img src="docs/video/demo.gif" alt="A 28-second tour: the Memory Health score, the Optimize memory dialog, project cards, triage with the arrow keys, and the link graph" width="720">
+
+<sub>Made-up demo data. <a href="docs/video/demo.mp4">MP4 version</a>.</sub>
 
 ## Install
 
@@ -136,6 +135,7 @@ skills/memory-doctor/           the skill that loads when you ask about memory
 skills/memory-doctor/scripts/   run.py and the code behind it
 skills/open, score, tidy   the three slash commands
 tools/make_images.py       renders the images in this README from the demo data
+tools/make_video.py        records the demo video from the demo data
 tests/
 ```
 
@@ -152,6 +152,12 @@ python3 tools/make_images.py
 ```
 
 This redraws the README images from the demo data. It needs Chrome or Chromium.
+
+```bash
+python3 tools/make_video.py
+```
+
+This records the demo video and GIF in `docs/video/`. It needs Playwright and ffmpeg.
 
 ## Credits
 
