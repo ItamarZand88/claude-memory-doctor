@@ -1,0 +1,13 @@
+# Private data: never commit a scan of real memories
+memories.json
+memories.html
+build_data.py
+*.export.html
+.demo/
+.claude/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.venv/

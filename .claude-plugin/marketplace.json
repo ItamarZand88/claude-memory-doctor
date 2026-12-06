@@ -1,0 +1,14 @@
+{
+  "name": "memory-doctor",
+  "description": "Memory Doctor: see, score and tidy what Claude Code remembers about you, on one local page.",
+  "owner": {
+    "name": "Itamar Zand"
+  },
+  "plugins": [
+    {
+      "name": "memory-doctor",
+      "source": "./",
+      "description": "See, score and tidy everything Claude Code remembers about you: a local page with a Memory Health score, project cards, triage and a link graph."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "memory-doctor",
+  "version": "0.1.0",
+  "description": "See, score and tidy everything Claude Code remembers about you: a local page with a Memory Health score, project cards, triage and a link graph.",
+  "author": {
+    "name": "Itamar Zand"
+  },
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "claude-code",
+    "claude-md",
+    "cleanup",
+    "dashboard"
+  ]
+}

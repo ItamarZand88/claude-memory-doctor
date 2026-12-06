@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Memory Doctor</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <nav class="rail" aria-label="Views">
+    <a class="logo" href="#home" aria-label="Memory Doctor home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M7 5v7M11 5v7M16 12v7M12 12v7"/></svg>
+      <span>memory doctor</span>
+    </a>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="rail-foot">
+      <span class="local" id="local" title="This page talks only to the Memory Doctor process on your machine">Local only</span>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch theme"></button>
+    </div>
+  </nav>
+  <main class="view" id="view" tabindex="-1"><p class="boot">Reading your memories…</p></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
