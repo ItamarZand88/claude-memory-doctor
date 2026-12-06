@@ -33,29 +33,32 @@ Claude Code writes itself notes as it works: one small file per fact, in a memor
 
 ## What you get
 
-### Triage
-
-A quick pass over the memories that need a decision: keep, trash or move, with the arrow keys.
-
-<img src="docs/img/triage.png" alt="A triage card showing one stranded memory, with Trash, Skip, Move to project and Keep" width="720">
-
-### Projects
-
-One card per project, with its own score, what needs a look, and its `CLAUDE.md`.
-
-<img src="docs/img/projects.png" alt="Project cards, each with a score and tags for what needs a look" width="720">
-
-### Optimize memory
-
-Pick what to focus on, and copy a ready request for Claude Code with the rules and the exact files.
-
-<img src="docs/img/optimize.png" alt="The Optimize memory dialog with focus options and a Copy prompt button" width="720">
-
-### Graph
-
-The `[[links]]` between memories, the copies, and the names that are linked to but not written yet. Exports to JSON, Graphviz DOT and Mermaid.
-
-<img src="docs/img/graph.png" alt="A graph of linked memories, shaped by type, with stranded ones in red" width="720">
+<table>
+<tr>
+<td width="50%" valign="top">
+<b>Triage</b><br>
+A quick pass over the memories that need a decision: keep, trash or move, with the arrow keys.<br><br>
+<img src="docs/img/triage.png" alt="A triage card showing one stranded memory, with Trash, Skip, Move to project and Keep">
+</td>
+<td width="50%" valign="top">
+<b>Projects</b><br>
+One card per project, with its own score, what needs a look, and its <code>CLAUDE.md</code>.<br><br>
+<img src="docs/img/projects.png" alt="Project cards, each with a score and tags for what needs a look">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<b>Optimize memory</b><br>
+Pick what to focus on, and copy a ready request for Claude Code with the rules and the exact files.<br><br>
+<img src="docs/img/optimize.png" alt="The Optimize memory dialog with focus options and a Copy prompt button">
+</td>
+<td width="50%" valign="top">
+<b>Graph</b><br>
+The <code>[[links]]</code> between memories, the copies, and names linked to but not written yet. Exports to JSON, DOT and Mermaid.<br><br>
+<img src="docs/img/graph.png" alt="A graph of linked memories, shaped by type, with stranded ones in red">
+</td>
+</tr>
+</table>
 
 Plus full-text Browse across every project, with your global `CLAUDE.md` beside it.
 
